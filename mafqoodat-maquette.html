@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mafqoodat, la maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<style>
+:root{--red:#c40000;--navy:#0f172a;--sky:#e6ebf2;--g:clamp(18px,4.4vw,76px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--navy);font:18px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3,.big{font-family:Outfit,system-ui,sans-serif;font-weight:500;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h2{font-size:clamp(36px,4.7vw,78px)}h3{font-size:clamp(24px,2.1vw,34px);letter-spacing:-.025em;line-height:1.15}
+[lang=ar]{font-family:Cairo,sans-serif}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.nav{position:absolute;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:32px;padding:24px var(--g);font-size:16px;font-weight:500}
+.nav img{height:34px;width:auto}.wm{font:600 26px Outfit,sans-serif;color:#dc0000}
+.nav>:first-child{margin-right:auto}.nav a{text-decoration:none;padding:8px 0}.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;background:var(--red);color:#fff;font:500 17px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--navy)}
+
+/* Ouverture : une vue fixe de la ville */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:90px var(--g) 50px;background:var(--sky);overflow:hidden}
+#v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero div{position:relative;z-index:2;max-width:min(46vw,800px)}
+.hero p{margin:22px 0 30px;max-width:36ch;font-size:clamp(17px,1.3vw,20px)}
+
+/* Les lieux : la vue se déplace de l’un à l’autre, et nulle part ailleurs */
+.where{background:var(--sky);padding-bottom:0}.where h2{max-width:12em}
+.story{position:relative;background:var(--sky)}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#c{position:absolute;inset:3px 0 0;width:100%;height:100%;display:block}
+.scene::after,.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--sky) 20%,#e6ebf2cc 36%,#e6ebf200 54%),linear-gradient(180deg,#e6ebf2 2%,#e6ebf200 17%)}
+.tag{position:absolute;z-index:2;left:0;top:0;background:var(--red);color:#fff;padding:9px 15px;font-size:15px;font-weight:500;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none}
+.tag.on{opacity:1}
+.chaps{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
+.chap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 var(--g);width:min(46%,800px)}
+.chap h3{font-size:clamp(40px,5vw,84px);letter-spacing:-.035em;line-height:1.04}
+h1{font-size:clamp(42px,min(5.3vw,10vh),94px)}
+.chap p{margin-top:18px;max-width:28ch;font-size:clamp(19px,1.6vw,25px);line-height:1.45}
+
+.s{padding:clamp(84px,10.5vw,176px) var(--g)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:30px clamp(32px,7vw,120px)}
+
+/* Le groupe */
+.grp h2{font-size:clamp(38px,6vw,100px)}
+.grp>p{margin-top:clamp(24px,2.6vw,42px);max-width:36em;font-size:clamp(18px,1.5vw,23px)}
+.grp ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(28px,4vw,68px);margin-top:clamp(44px,5.4vw,92px)}
+.grp li a{text-decoration:none;display:block}.grp b{display:block;font:500 clamp(28px,3vw,50px)/1.1 Outfit,sans-serif;letter-spacing:-.03em;margin-bottom:6px}.grp li a:hover b{color:var(--red)}
+
+/* Le fonctionnement */
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(28px,4vw,68px);margin:clamp(36px,4.4vw,72px) 0 0}
+.steps h3{font-size:clamp(26px,2.5vw,40px)}.steps p{margin-top:12px;max-width:30ch}
+
+/* Deux services */
+.offer{display:grid;grid-template-columns:1.25fr 1fr}
+.offer>div{padding:clamp(60px,7.5vw,128px) var(--g)}
+.offer>div:first-child{background:var(--red);color:#fff}.offer>div:last-child{background:var(--navy);color:#fff}
+.offer h2{font-size:clamp(34px,4vw,66px)}.offer p{margin:18px 0 30px;max-width:34ch;font-size:clamp(18px,1.4vw,22px)}
+.offer .btn{background:#fff;color:var(--navy)}.offer .btn:hover{background:var(--navy);color:#fff}
+.offer a:not(.btn){text-underline-offset:6px;font-weight:500;display:inline-block;padding:12px 0}
+
+.contact{background:var(--red);color:#fff;padding-bottom:36px}
+.contact h2{font-size:clamp(42px,6vw,100px)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(20px,2.6vw,44px);align-items:end}
+label{display:block;font-weight:500}
+input{display:block;width:100%;height:50px;border:0;border-bottom:2px solid #fff;border-radius:0;background:none;color:#fff;font:500 21px Outfit,sans-serif;padding:0}
+.contact .btn{background:var(--navy);justify-self:start}.contact .btn:hover{background:#fff;color:var(--navy)}output:empty{display:none}
+footer{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:clamp(70px,8vw,130px);font-size:16px}footer>:first-child{margin-right:auto}footer a,.contact p a{text-underline-offset:5px}
+
+@media(max-width:800px){
+ body{font-size:17px}.nav{gap:20px;padding-block:16px}.nav img{height:28px}.nav .o{display:none}
+ .scene{height:46vh;height:46svh;z-index:3}.scene::after,.hero::after{background:linear-gradient(180deg,#e6ebf2 4%,#e6ebf200 30%)}
+ .hero{display:block;padding:calc(46vh + 24px) var(--g) 56px;padding-top:calc(46svh + 24px)}#v,.hero::after{bottom:auto;height:46vh;height:46svh}.hero div{max-width:none}.hero p{margin:14px 0 24px}
+ .chaps{margin-top:0}.chap{width:auto;min-height:56vh;justify-content:flex-start;padding:30px var(--g) 60px}.chap p{margin-top:12px}
+ h1{font-size:clamp(35px,10vw,60px)}.where{padding-bottom:20px}
+ .two,.steps,.offer,.grp ul,form{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Points des offres, confiance, emplacement réservé */
+.pts{list-style:none;margin:0 0 32px;padding:0;max-width:27em}.pts li{padding:12px 0;border-top:1px solid #ffffff70}
+#confiance h2{font-size:clamp(36px,4.7vw,78px)}
+#confiance dl{margin:clamp(34px,4.2vw,68px) 0 0}#confiance dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px clamp(24px,4vw,68px);align-items:baseline;padding:clamp(18px,1.8vw,28px) 0;border-top:1px solid #aeb4bf}
+#confiance dt{font:500 clamp(23px,2.1vw,34px)/1.15 Outfit,sans-serif;letter-spacing:-.03em}#confiance dd{margin:0}
+.slot{display:grid;place-items:center;text-align:center;min-height:clamp(120px,11vw,180px);margin:clamp(30px,3.4vw,56px) 0 0;padding:20px;border:2px dashed #8d95a3;color:#465067}
+@media(max-width:800px){#confiance dl div{grid-template-columns:minmax(0,1fr)}}
+#confiance{background:var(--sky)}
+
+/* Menu des petits écrans */
+.nav{z-index:9!important}.nav a{white-space:nowrap}
+.mn{display:none;border:0!important}
+.mn summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 0 0 20px;font:500 17px Inter,sans-serif;letter-spacing:0}
+.mn summary::-webkit-details-marker{display:none}.mn summary::after{content:"";position:static;width:20px;height:7px;margin-left:10px;border:solid currentColor;border-width:2px 0;transform:none!important;transition:none}
+.mn[open] summary::after{height:0;border-width:2px 0 0}
+.mn div{position:absolute;left:0;right:0;top:100%;background:#0f172a;color:#fff;padding:10px 18px 18px;display:grid}
+.nav .mn a{display:flex;align-items:center;min-height:48px;padding:0;font:500 21px Outfit,sans-serif;border-top:1px solid #ffffff2e}.nav .mn a:first-child{border:0}.nav .mn a[lang=ar]{font-family:Cairo,sans-serif}
+@media(max-width:1000px){.nav>a{display:none}.mn{display:block}.nav{padding-block:12px}
+ footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0}a[href^=mailto]{display:inline-flex;align-items:center;min-height:44px}form input{min-height:46px}}
+@media(max-width:1000px) and (max-height:500px){.mn div{grid-template-columns:1fr 1fr;column-gap:32px}.nav .mn a:nth-child(2){border:0}}
+
+@media(max-height:500px) and (min-width:801px){.hero p{max-width:28ch;margin:14px 0 18px}.hero{padding:70px var(--g) 24px}}
+@media(max-height:500px) and (max-width:1000px){h1{font-size:34px}.hero .btn{min-height:46px}}
+</style>
+</head>
+<body>
+<header class="nav"><img src="https://mafqoodat.ma/images/logo.png" alt="Mafqoodat"><a class="o" href="#groupe">Le groupe</a><a class="o" href="#offres">Offres</a><a class="o" href="#secteurs">Secteurs</a><a class="o" href="#solution">Solution</a><a class="o" href="#" lang="en">EN</a><a class="o" href="#" lang="ar">العربية</a><a href="#contact">Nous contacter</a><details class="mn"><summary>Menu</summary><div><a href="#groupe">Le groupe</a><a href="#offres">Offres</a><a href="#secteurs">Secteurs</a><a href="#solution">Solution</a><a href="#contact">Nous contacter</a><a href="#" lang="en">English</a><a href="#" lang="ar">العربية</a></div></details></header>
+<main>
+<section class="hero"><canvas id="v" role="img" aria-label="Maquette blanche d’une ville avec un aéroport, un hôtel, une gare et un centre commercial"></canvas>
+ <div><h1>Chaque jour, vos clients oublient quelque chose chez vous.</h1><p>Mafqoodat aide les professionnels à gérer les objets trouvés et à les rendre à leurs propriétaires.</p><a class="btn" href="#contact">Nous contacter</a></div></section>
+
+<section class="s grp" id="groupe"><h2>Mafqoodat au Maroc, aux Émirats et au Qatar</h2><p>Une plateforme pour les objets perdus et trouvés, ouverte aux particuliers et aux entreprises.</p>
+ <ul><li><a href="https://mafqoodat.ma"><b>Maroc</b>mafqoodat.ma</a></li><li><a href="https://www.mafqoodat.ae"><b>Émirats</b>mafqoodat.ae</a></li><li><a href="https://www.mafqoodat.qa"><b>Qatar</b>mafqoodat.qa</a></li></ul></section>
+
+<section class="offer" id="offres"><div><h2>Mafqoodat Business</h2><p>Pour les entreprises et les organismes qui reçoivent du public.</p><ul class="pts"><li>Une gestion centralisée des objets trouvés</li><li>Des coûts logistiques réduits</li><li>Une meilleure expérience pour vos clients</li></ul><a class="btn" href="#contact">Nous contacter</a></div>
+<div><h2>Plateforme publique</h2><p>Pour tous ceux qui ont perdu ou trouvé un objet.</p><ul class="pts"><li>Une déclaration en quelques minutes</li><li>En français, en anglais et en arabe</li><li>Un rapprochement par intelligence artificielle</li></ul><a href="https://mafqoodat.ma">Voir mafqoodat.ma</a></div></section>
+
+<section id="secteurs"><div class="s where"><h2>Secteurs</h2></div>
+<div class="story">
+ <div class="scene" aria-hidden="true"><canvas id="c"></canvas><div class="tag"></div></div>
+ <div class="chaps">
+  <article class="chap"><h3>Aéroports</h3><p>Objets laissés aux contrôles ou en salle d’embarquement.</p></article>
+  <article class="chap"><h3>Hôtels</h3><p>Objets oubliés dans les chambres.</p></article>
+  <article class="chap"><h3>Gares</h3><p>Objets oubliés à bord ou sur les quais.</p></article>
+  <article class="chap"><h3>Centres commerciaux</h3><p>Objets trouvés en boutique ou au parking.</p></article>
+ </div>
+</div></section>
+
+<section class="s" id="solution"><h2>Comment ça marche</h2>
+ <ol class="steps"><li><h3>Enregistrer</h3><p>Vos équipes prennent l’objet en photo et notent le lieu.</p></li><li><h3>Rapprocher</h3><p>L’intelligence artificielle le compare aux déclarations de perte.</p></li><li><h3>Restituer</h3><p>L’identité du propriétaire est vérifiée avant la remise.</p></li></ol></section>
+
+<section class="s" id="confiance"><h2>Sécurité et données</h2>
+ <dl><div><dt>Identité</dt><dd>Vérifiée deux fois avant l’échange des coordonnées.</dd></div><div><dt>Données personnelles</dt><dd>Traitées selon la loi 09-08 au Maroc.</dd></div><div><dt>Restitution</dt><dd>Validée par vos équipes.</dd></div></dl>
+ <!-- Emplacement réservé : à remplacer par de vraies références -->
+ <p class="slot">Emplacement réservé&nbsp;: logos clients, chiffre clé ou témoignage (à fournir)</p></section>
+
+<section class="s contact" id="contact"><div class="two"><div><h2>Contactez-nous</h2><p style="margin-top:24px"><a href="mailto:contact@mafqoodat.ma">contact@mafqoodat.ma</a></p></div>
+ <form><label>Nom<input name="nom" autocomplete="name" required></label><label>Entreprise<input name="entreprise" autocomplete="organization" required></label><label>E-mail professionnel<input name="email" type="email" autocomplete="email" required></label><button class="btn">Nous contacter</button><output></output></form></div>
+ <footer><span>Mafqoodat, une solution de Global Technologies Group</span><span>Vous avez perdu un objet&nbsp;?</span><a href="https://mafqoodat.ma">Maroc</a><a href="https://www.mafqoodat.ae">Émirats</a><a href="https://www.mafqoodat.qa">Qatar</a></footer>
+</section>
+</main>
+
+<script>
+{const m=document.querySelector('.mn');m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});
+document.addEventListener('click',e=>{if(!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}
+{
+const $=s=>document.querySelector(s);
+const img=$('.nav img'),f=()=>{const b=document.createElement('b');b.className='wm';b.textContent='Mafqoodat';img.replaceWith(b)};
+img.complete&&!img.naturalWidth?f():img.onerror=f;
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
+$('form').onsubmit=e=>{e.preventDefault();$('output').textContent='Maquette : rien n’a été envoyé.'};
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+const cv=document.querySelector('#c'),stage=document.querySelector('.scene'),tag=document.querySelector('.tag');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.NoToneMapping;
+const S=new THREE.Scene(),SKY=0xe6ebf2;S.background=new THREE.Color(SKY);S.fog=new THREE.Fog(SKY,120,215);
+const cam=new THREE.PerspectiveCamera(24,1,1,400);
+S.add(new THREE.HemisphereLight(0xffffff,0xb9c4d8,1.75));
+const sun=new THREE.DirectionalLight(0xffffff,1.75);sun.position.set(-38,52,26);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-62,right:62,top:62,bottom:-62,near:1,far:170});sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.0004;sun.shadow.normalBias=.04;sun.shadow.radius=3;S.add(sun);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,...o});
+const W=M(0xffffff),G=M(0x1c2a4d,{roughness:.4}),GR=M(0xc6cfdd),PAD=M(0xdbe1ea),RD=M(0xaab6c9),CTX=M(0xccd4e0),LINE=M(0xf5f7fa),RED=new THREE.MeshStandardMaterial({color:0xd00000,emissive:0xb00000,emissiveIntensity:.25,roughness:.6}),SOFT=M(0xb4c0d2);
+const mesh=(g,m,x=0,y=0,z=0,p=S)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+const box=(w,h,d,x,y,z,m=W,p=S)=>mesh(new THREE.BoxGeometry(w,h,d),m,x,y+h/2,z,p);
+const many=(geo,mat,list,p=S)=>{const o=new THREE.InstancedMesh(geo,mat,list.length),q=new THREE.Object3D();list.forEach((l,i)=>{q.position.set(l[0],l[1],l[2]);q.scale.set(l[3]??1,l[4]??1,l[5]??1);q.rotation.y=l[6]??0;q.updateMatrix();o.setMatrixAt(i,q.matrix)});o.castShadow=o.receiveShadow=true;o.frustumCulled=false;p.add(o);return o};
+const rr=(w,d,r)=>{const s=new THREE.Shape(),x=-w/2,y=-d/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.absarc(x+w-r,y+r,r,-Math.PI/2,0);s.lineTo(x+w,y+d-r);s.absarc(x+w-r,y+d-r,r,0,Math.PI/2);s.lineTo(x+r,y+d);s.absarc(x+r,y+d-r,r,Math.PI/2,Math.PI);s.lineTo(x,y+r);s.absarc(x+r,y+r,r,Math.PI,Math.PI*1.5);return s};
+const flat=(s,h)=>{const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:false,curveSegments:32});g.rotateX(-Math.PI/2);return g};
+const group=(x,z,r=0)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=r;S.add(g);return g};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* Sol, avenues, ville */
+const gd=mesh(new THREE.PlaneGeometry(500,500),GR);gd.rotation.x=-Math.PI/2;gd.castShadow=false;
+box(4,.05,300,-1,0,0,RD);box(300,.05,4,0,0,2,RD);box(3,.05,300,31,0,0,RD);box(300,.05,3,0,0,31,RD);
+{const d=[];for(let i=-60;i<60;i+=3){d.push([-1,.08,i]);d.push([i,.08,2,1,1,1,Math.PI/2])}many(new THREE.BoxGeometry(.13,.02,1.2),LINE,d).castShadow=false}
+const zones=[[-44,-34,-3.5,-.5],[1.5,-20,17,-.5],[-30,4.5,-3.5,28.5],[1.5,4.5,29,28.5]];
+{const l=[];for(let x=-86;x<86;x+=4.6)for(let z=-80;z<72;z+=4.6){const a=x+rnd()*.8,b=z+rnd()*.8;
+ if(zones.some(q=>a>q[0]-2.2&&a<q[2]+2.2&&b>q[1]-2.2&&b<q[3]+2.2)||Math.abs(a+1)<4||Math.abs(b-2)<4||Math.abs(a-31)<3.6||Math.abs(b-31)<3.6||rnd()<.14)continue;
+ const h=.7+rnd()*rnd()*6;l.push([a,h/2,b,2.2+rnd()*1.2,h,2.2+rnd()*1.2])}many(new THREE.BoxGeometry(1,1,1),CTX,l)}
+const trees=(l,p)=>{many(new THREE.IcosahedronGeometry(.42,1),SOFT,l.map(q=>[q[0],.72,q[1]]),p);many(new THREE.CylinderGeometry(.05,.05,.5,5),SOFT,l.map(q=>[q[0],.25,q[1]]),p)};
+
+/* Aéroport */
+{const p=group(-23.5,-16);mesh(flat(rr(40,31,1.5),.08),PAD,0,0,0,p);
+ box(37,.03,4.4,0,.09,-11.6,RD,p);many(new THREE.BoxGeometry(1.5,.02,.16),W,[...Array(11)].map((_,i)=>[-15+i*3,.14,-11.6]),p);
+ for(const s of[-1,1])many(new THREE.BoxGeometry(1.6,.02,.2),W,[...Array(6)].map((_,i)=>[s*17.2,.14,-13.2+i*.64]),p);
+ /* toit en vague */
+ const s=new THREE.Shape(),n=28,y=t=>3.1+1.15*Math.sin(t*Math.PI*.86+.25);for(let i=0;i<=n;i++){const t=i/n;s[i?'lineTo':'moveTo'](-4.3+t*8.6,y(t))}for(let i=n;i>=0;i--){const t=i/n;s.lineTo(-4.3+t*8.6,y(t)-.28)}
+ const g=new THREE.ExtrudeGeometry(s,{depth:26,bevelEnabled:false});g.rotateY(Math.PI/2);mesh(g,W,-17,.1,6.4,p);
+ box(24.6,2.9,6.4,-4,.1,6.4,G,p);many(new THREE.BoxGeometry(.13,2.95,6.7),W,[...Array(21)].map((_,i)=>[-16+i*1.2,1.55,6.4]),p);
+ box(25,.25,6.9,-4,1.5,6.4,W,p);
+ /* jetées */
+ for(const x of[-13,-4,5]){box(1.7,1.3,6,x,.5,.2,W,p);box(1.75,.45,5.6,x,.95,.1,G,p)}
+ /* tour */
+ mesh(new THREE.CylinderGeometry(.55,.8,8.6,24),W,13,4.4,5.4,p);mesh(new THREE.CylinderGeometry(1.7,1.05,1.1,24),G,13,9.2,5.4,p);mesh(new THREE.CylinderGeometry(1.8,1.8,.28,24),W,13,9.9,5.4,p);mesh(new THREE.CylinderGeometry(1.15,1.1,.25,24),W,13,8.6,5.4,p);
+ box(6,1.5,4,13.5,.1,10,W,p);
+ /* avions */
+ const wing=(a,b,c,d,sw)=>{const s=new THREE.Shape();s.moveTo(0,a);s.lineTo(b,a-sw);s.lineTo(b,a-sw-d);s.lineTo(0,a-c);s.lineTo(-b,a-sw-d);s.lineTo(-b,a-sw);return flat(s,.1)};
+ const plane=(x,z,r,h=.75)=>{const a=new THREE.Group();a.position.set(x,h,z);a.rotation.y=r;p.add(a);
+  const b=mesh(new THREE.CapsuleGeometry(.46,4.6,8,20),W,0,0,0,a);b.rotation.x=Math.PI/2;
+  mesh(wing(.9,3.1,1.7,.55,1.9),W,0,-.14,0,a);mesh(wing(.2,1.15,.75,.3,.6),W,0,.16,2.2,a);
+  const f=new THREE.Shape();f.moveTo(0,0);f.lineTo(1.1,0);f.lineTo(1.35,1.35);f.lineTo(.85,1.35);const t=mesh(new THREE.ExtrudeGeometry(f,{depth:.1,bevelEnabled:false}),RED,.05,.3,1.75,a);t.rotation.y=-Math.PI/2;
+  for(const q of[-1.25,1.25]){const e=mesh(new THREE.CylinderGeometry(.2,.17,.75,14),SOFT,q,-.32,.1,a);e.rotation.x=Math.PI/2}};
+ plane(-9,-2.1,Math.PI);plane(.4,-2.1,Math.PI);plane(9.6,-2.1,Math.PI);plane(9,-11.6,Math.PI/2);
+ trees([...Array(12)].map((_,i)=>[-17+i*2.4,13.6]),p)}
+
+/* Hôtel */
+{const p=group(9.2,-10.2);mesh(flat(rr(15,19,1.2),.08),PAD,0,0,0,p);
+ box(11,1.5,9,0,.08,2.4,W,p);box(10.4,.8,9.1,0,.4,2.4,G,p);
+ const h=15;box(6.6,h*.78,4,-.6,1.5,-1.6,G,p);
+ many(new THREE.BoxGeometry(7.3,.2,4.7),W,[...Array(h+1)].map((_,i)=>[-.6,1.6+i*.78,-1.6]),p);
+ many(new THREE.BoxGeometry(.12,h*.78,4.6),W,[...Array(8)].map((_,i)=>[-4.15+i*1.015,1.6+h*.39,-1.6]),p);
+ box(1.5,h*.78+1.6,4.9,3.6,1.5,-1.6,W,p);box(3,.8,2.4,-1,13.4,-1.6,W,p);
+ mesh(flat(rr(4.4,2,.9),.06),M(0x7f93bd,{roughness:.2}),-2,1.6,4.8,p);box(3.4,.16,1.8,1,1.15,7.6,W,p);
+ trees([[-6,8],[-4,8.4],[4,8.4],[6,8],[6.2,5.5],[6.2,3],[-6.3,5],[-6.3,2.5]],p)}
+
+/* Gare */
+{const p=group(-16.6,16.4);mesh(flat(rr(25,23,1.2),.08),PAD,0,0,0,p);
+ for(const x of[-5.4,-1.8,1.8,5.4]){box(1.1,.04,22,x-.0,.08,0,RD,p);many(new THREE.BoxGeometry(.07,.06,22),LINE,[[x-.32,.14,0],[x+.32,.14,0]],p)}
+ for(const x of[-3.6,0,3.6])box(1.5,.36,17,x,.08,1.6,SOFT,p);
+ const ribs=[];const tg=new THREE.TorusGeometry(7.6,.15,8,56,Math.PI);many(tg,W,[...Array(9)].map((_,i)=>[0,.1,-6+i*1.55,1,.82,1]),p);
+ for(let i=1;i<14;i++){const a=Math.PI*i/14;ribs.push([Math.cos(a)*7.6,.1+Math.sin(a)*7.6*.82,.2])}many(new THREE.BoxGeometry(.1,.1,12.5),W,ribs,p);
+ box(19,3.6,3.2,0,.08,-8.4,W,p);many(new THREE.BoxGeometry(.8,2.2,3.3),G,[...Array(13)].map((_,i)=>[-8.4+i*1.4,1.5,-8.4]),p);
+ box(3,8.4,3.3,-8,.08,-8.4,W,p);const ck=mesh(new THREE.CylinderGeometry(.95,.95,.1,28),G,-8,7,-6.72,p);ck.rotation.x=Math.PI/2;
+ const train=(x,z,n)=>{for(let i=0;i<n;i++){const c=mesh(new THREE.CapsuleGeometry(.5,3,6,14),W,x,.72,z+i*4.05,p);c.rotation.x=Math.PI/2;box(1.03,.24,3,x,.76,z+i*4.05-.0,G,p)}};
+ train(-1.8,-3,3);train(5.4,1.4,3);
+ trees([...Array(8)].map((_,i)=>[-10.6+i*3,-10.8]),p)}
+
+/* Centre commercial */
+{const p=group(15.3,16.5);mesh(flat(rr(27,23.4,1.2),.08),PAD,0,0,0,p);
+ const ring=(w,d,r,h,y,hole,m)=>{const s=rr(w,d,r);const q=new THREE.Path();q.absarc(-3,1.2,hole,0,Math.PI*2);s.holes.push(q);mesh(flat(s,h),m,0,y,-2.5,p)};
+ ring(22,14,3,1.3,.08,3.7,W);ring(21.2,13.2,2.8,.5,1.38,3.7,G);ring(22,14,3,1.3,1.88,3.7,W);ring(21.2,13.2,2.8,.35,3.18,3.7,G);ring(21.8,13.8,3,.4,3.5,3.4,W);
+ mesh(new THREE.CylinderGeometry(3.7,3.7,.1,40),SOFT,-3,.15,-3.7,p);
+ for(let i=0;i<4;i++){const t=mesh(new THREE.TorusGeometry(3.4,.09,6,40,Math.PI),W,-3,3.9,-3.7,p);t.rotation.y=i*Math.PI/4;t.scale.y=.5}
+ many(new THREE.BoxGeometry(1.7,.45,1.1),W,[[4,4.1,-6],[6.6,4.1,-6],[4,4.1,-3.8],[6.6,4.1,-3.8]],p);
+ const cars=[],ln=[];for(const z of[6.4,9.6])for(let i=0;i<16;i++){const x=-11.2+i*1.5;ln.push([x-.75,.1,z]);if(rnd()<.62&&!(z>9&&i===11))cars.push([x,.36,z])}
+ many(new THREE.BoxGeometry(.06,.02,1.8),LINE,ln,p);many(new THREE.CapsuleGeometry(.36,.8,4,10).rotateX(Math.PI/2),SOFT,cars.map(c=>[...c,1,.9,1]),p)}
+
+/* Objet trouvé : repère et trajet jusqu’au comptoir */
+const pins=[{p:[-30,-1.6,-17.8],w:[[-30,-17.8],[-30,-19.3],[-18.4,-19.3],[-18.4,-4.4],[-22,-4.4]],h:4.6,t:'Valise cabine'},
+{p:[10.7,1.6,-8.7],w:[[10.7,-8.7],[10.7,-3.2]],b:1.6,h:5.6,t:'Ordinateur portable'},
+{p:[-13,.4,24.4],w:[[-13,24.4],[-13,27.2],[-26.5,27.2],[-26.5,6.2],[-16.6,6.2]],h:6.8,t:'Sac à dos'},
+{p:[20.6,0,26.1],w:[[20.6,26.1],[20.6,24.5],[27.8,24.5],[27.8,20.8],[15,20.8]],h:4.4,t:'Trousseau de clés'}];
+for(const q of pins){const [x,,z]=q.p;const b=mesh(new THREE.SphereGeometry(.55,24,16),RED,x,q.h,z);b.castShadow=false;const y=q.b||0;mesh(new THREE.CylinderGeometry(.07,.07,q.h-y,8),RED,x,(q.h+y)/2,z);mesh(new THREE.CylinderGeometry(.75,.75,.08,32),RED,x,y+.16,z);if(y)box(.3,1.6,.12,x,.1,-3.2,RED);
+ for(let i=1;i<q.w.length;i++){const a=q.w[i-1],c=q.w[i],dx=c[0]-a[0],dz=c[1]-a[1];const o=box(Math.abs(dx)+.3,.07,Math.abs(dz)+.3,(a[0]+c[0])/2,y+.05,(a[1]+c[1])/2,RED);o.castShadow=false}
+ const e=q.w[q.w.length-1];box(.95,.6,.95,e[0],.1,e[1]+(q.b?1:0),RED)}
+/* Points de vue : la ville pour l’ouverture, puis les quatre lieux. */
+const V=[{t:[-3,0,1],a:.62,e:.68,d:140},{t:[-22,1.5,-13.5],a:.2,e:.6,d:88},{t:[8.6,5.2,-9],a:.78,e:.42,d:58},{t:[-16.5,1.8,16.5],a:.72,e:.56,d:70},{t:[15.6,1,17.5],a:.42,e:.66,d:72}];
+let now={...V[1],t:[...V[1].t]},idx=1,raf=0,w=1,h=1;
+function draw(){const k=w<=800?1.02:1,c=Math.cos(now.e)*now.d*k;cam.position.set(now.t[0]+Math.sin(now.a)*c,now.t[1]+Math.sin(now.e)*now.d*k,now.t[2]+Math.cos(now.a)*c);cam.lookAt(...now.t);R.render(S,cam)}
+function size(){w=stage.clientWidth;h=stage.clientHeight;const m=w<=800;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);cam.aspect=w/h;
+ cam.fov=m?27:24;cam.setViewOffset(w,h,m?0:-w*.2,m?-h*.06:0,w,h);cam.updateProjectionMatrix();fixe();draw();label()}
+/* la vue d’ouverture est rendue une fois, puis copiée */
+function fixe(){const k=now,o=document.querySelector('#v');now=V[0];draw();now=k;o.width=cv.width;o.height=cv.height;o.getContext('2d').drawImage(cv,0,0)}
+function label(){const q=pins[idx-1],v=new THREE.Vector3(q.p[0],q.h,q.p[2]).project(cam);tag.textContent=q.t;
+ const x=(v.x+1)/2*w,y=(1-v.y)/2*h;tag.style.transform=`translate(${Math.min(Math.max(12,x+20),w-tag.offsetWidth-12)}px,${y-24}px)`;tag.classList.add('on')}
+function vue(i){if(i===idx)return;idx=i;tag.classList.remove('on');cancelAnimationFrame(raf);const a={...now,t:[...now.t]},b=V[i],t0=performance.now();
+ if(still){now={...b,t:[...b.t]};draw();label();return}
+ const go=()=>{const k=Math.min(1,(performance.now()-t0)/1500),s=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2,l=(p,q)=>p+(q-p)*s;now={t:a.t.map((v,j)=>l(v,b.t[j])),a:l(a.a,b.a),e:l(a.e,b.e),d:l(a.d,b.d)};draw();k<1?raf=requestAnimationFrame(go):label()};raf=requestAnimationFrame(go)}
+R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
+new ResizeObserver(size).observe(stage);size();
+const ch=[...document.querySelectorAll('.chap')];
+const pick=()=>{const y=innerHeight*(w<=800?.75:.55);let i=0;ch.forEach((c,j)=>{if(c.getBoundingClientRect().top<y)i=j});vue(i+1)};
+addEventListener('scroll',pick,{passive:true});pick();
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mafqoodat, la boucle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c40000;--navy:#0f172a;--w:clamp(42px,5.4vw,90px);--g:clamp(8px,3.4vw,56px);--in:calc(var(--g) + var(--w) + clamp(18px,4vw,72px))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--navy);font:18px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}a{color:inherit}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:500;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+main{position:relative}
+#rib{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
+#rib path{fill:none;stroke:var(--red);stroke-width:var(--w)}
+#rib .eye{fill:var(--navy);stroke:none;transition:transform .35s ease-out,opacity .5s}
+.z{position:relative;z-index:2}
+
+.nav{display:flex;align-items:center;gap:32px;padding:22px var(--g);font-size:16px;font-weight:500}
+.nav img{height:34px;width:auto;display:block}.wm{font:600 26px Outfit,sans-serif;color:#dc0000}
+.nav>:first-child{margin-right:auto}.nav a{text-decoration:none;padding:8px 0}.nav a:hover{text-decoration:underline;text-underline-offset:6px}
+[lang=ar]{font-family:Cairo,sans-serif}
+
+/* Ouverture : la boucle du logo */
+.hero{min-height:100vh;min-height:min(100svh,1080px);display:flex;flex-direction:column}
+.eight{flex:1;min-height:230px;max-height:25vw;width:min(56vw,900px);margin:clamp(10px,3vh,34px) 9vw 0 auto}
+.open{padding:clamp(28px,5vh,56px) calc(var(--in) + 3vw) clamp(36px,6vh,64px) var(--g);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px clamp(28px,4vw,72px);align-items:end}
+h1{font-size:clamp(42px,min(6vw,11vh),104px)}
+.open p{margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border:0;background:var(--navy);color:#fff;font:500 17px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--red)}
+
+.lane{height:var(--w)}
+ul,figure{margin:0;padding:0}img{display:block;max-width:100%}
+
+/* Le groupe */
+.intro{padding:clamp(80px,10vw,170px) calc(var(--in) + 1vw) clamp(80px,10vw,170px) var(--g)}
+.intro h2{font-size:clamp(38px,6vw,100px)}
+.intro p{margin-top:clamp(24px,2.6vw,42px);max-width:36em;font-size:clamp(18px,1.5vw,23px)}
+
+/* Les offres */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(28px,5vw,84px);padding:clamp(70px,8.5vw,145px) var(--g) clamp(80px,10vw,170px) var(--in)}
+.duo h2{font-size:clamp(32px,4vw,66px)}.duo p{margin:18px 0 26px;max-width:36ch;font-size:clamp(18px,1.4vw,22px)}.tl{font-weight:500;text-underline-offset:6px;display:inline-block;padding:13px 0}
+
+/* Les secteurs */
+.sites{background:var(--navy);color:#fff;padding:clamp(80px,9vw,150px) 0 clamp(80px,9vw,150px) var(--in)}
+.sites h2{font-size:clamp(34px,4.7vw,78px);max-width:12em;padding-right:var(--g);margin-bottom:clamp(40px,5vw,80px)}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.strip img{width:100%;aspect-ratio:.72;object-fit:cover;filter:grayscale(1) contrast(1.06)}
+.strip h3{font-size:clamp(21px,1.9vw,31px);margin:22px 0 8px}.strip p{color:#dbe0ea;padding-right:clamp(16px,2vw,34px)}
+
+/* Le fonctionnement */
+.how{padding-top:clamp(70px,8vw,130px)}
+.how .in{padding:clamp(54px,6vw,100px) var(--in) 0 var(--g)}
+.how h2{font-size:clamp(34px,4.7vw,78px)}
+.how ol{list-style:none;margin:clamp(36px,4.4vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,68px)}
+.how h3{font-size:clamp(26px,2.5vw,40px);margin-bottom:12px}.how li p{max-width:30ch}
+.ct{margin:-18px 0 clamp(34px,4vw,60px);font-size:clamp(18px,1.4vw,22px)}.ct a{text-underline-offset:5px}
+
+/* Trois pays */
+.group{padding:clamp(80px,9vw,150px) 0 0}
+.trunk{height:var(--w)}
+.lands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:clamp(40px,4vw,64px) calc(var(--in) + 1vw) clamp(70px,8vw,130px) var(--g)}
+.lands a{display:block;text-decoration:none;padding-left:calc(var(--w) + clamp(12px,1.8vw,28px))}
+.lands b{display:block;font:500 clamp(22px,2.7vw,44px)/1.15 Outfit,sans-serif;letter-spacing:-.03em;margin-bottom:6px}
+.lands a:hover b{color:var(--red)}
+.lands i{position:absolute}
+
+/* Contact */
+.contact{background:var(--red);color:#fff;padding:clamp(70px,9vw,150px) var(--in) 40px}
+.contact form,.contact h2{position:relative;z-index:2}
+.contact h2{font-size:clamp(40px,6.4vw,108px);margin-bottom:clamp(34px,4vw,64px)}
+.contact form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,48px);align-items:end}
+label{display:block;font-weight:500}
+input{display:block;width:100%;height:52px;border:0;border-bottom:2px solid #fff;border-radius:0;background:none;color:#fff;font:500 21px Outfit,sans-serif;padding:0}
+.contact :focus-visible{outline:3px solid #fff}
+.contact .btn{background:#fff;color:var(--navy);justify-self:start}.contact .btn:hover{background:var(--navy);color:#fff}
+.contact output{grid-column:2/-1;align-self:center}
+footer{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:clamp(70px,8vw,130px);font-size:16px;position:relative;z-index:2}footer>:first-child{margin-right:auto}footer a{text-underline-offset:5px}
+
+@media(max-width:800px){
+ body{font-size:17px}.nav{gap:20px;padding:16px 18px}.nav img{height:28px}.nav .o{display:none}
+ .eight{flex:none;width:calc(100% - 78px);height:32svh;max-height:40vw;min-height:0;margin:14px auto 0}
+ .open{grid-template-columns:minmax(0,1fr);padding:22px 68px 40px 18px}
+ h1{font-size:clamp(38px,11vw,64px)}
+ .intro{padding:30px 68px 70px 18px}.duo,.strip,.how ol{grid-template-columns:minmax(0,1fr)}
+ .duo{padding:54px 18px 70px 68px}.sites{padding-left:68px}
+ .strip{gap:34px;padding-right:18px}.strip img{aspect-ratio:1.5}.strip h3{font-size:26px;margin-top:16px}.strip p{padding:0}
+ .how .in{padding:48px 68px 0 18px}
+ .lands{padding:0 100px 0 18px}.lands a{padding:0;width:var(--w);height:190px;font-size:0;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:flex-end}.lands b{font-size:20px;letter-spacing:0;color:#fff!important;margin:0 0 6px}
+ .contact{padding-inline:18px}.contact form{grid-template-columns:minmax(0,1fr)}.contact output{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Points des offres, confiance, emplacement réservé */
+.pts{list-style:none;margin:0 0 32px;padding:0;max-width:27em}.pts li{padding:12px 0;border-top:1px solid #c5cad4}
+#confiance h2{font-size:clamp(34px,4.7vw,78px)}
+#confiance dl{margin:clamp(34px,4.2vw,68px) 0 0}#confiance dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:4px clamp(24px,4vw,68px);align-items:baseline;padding:clamp(18px,1.8vw,28px) 0;border-top:1px solid #aeb4bf}
+#confiance dt{font:500 clamp(23px,2.1vw,34px)/1.15 Outfit,sans-serif;letter-spacing:-.03em}#confiance dd{margin:0}
+.slot{display:grid;place-items:center;text-align:center;min-height:clamp(120px,11vw,180px);margin:clamp(30px,3.4vw,56px) 0 0;padding:20px;border:2px dashed #8d95a3;color:#465067}
+@media(max-width:800px){#confiance dl div{grid-template-columns:minmax(0,1fr)}}
+#confiance{padding:clamp(80px,9vw,150px) var(--in) 0 var(--g)}
+@media(max-width:800px){#confiance{padding:70px 68px 0 18px}}
+
+/* Menu des petits écrans */
+.nav{z-index:9!important}.nav a{white-space:nowrap}
+.mn{display:none;border:0!important}
+.mn summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 0 0 20px;font:500 17px Inter,sans-serif;letter-spacing:0}
+.mn summary::-webkit-details-marker{display:none}.mn summary::after{content:"";position:static;width:20px;height:7px;margin-left:10px;border:solid currentColor;border-width:2px 0;transform:none!important;transition:none}
+.mn[open] summary::after{height:0;border-width:2px 0 0}
+.mn div{position:absolute;left:0;right:0;top:100%;background:#0f172a;color:#fff;padding:10px 18px 18px;display:grid}
+.nav .mn a{display:flex;align-items:center;min-height:48px;padding:0;font:500 21px Outfit,sans-serif;border-top:1px solid #ffffff2e}.nav .mn a:first-child{border:0}.nav .mn a[lang=ar]{font-family:Cairo,sans-serif}
+@media(max-width:1000px){.nav>a{display:none}.mn{display:block}.nav{padding-block:12px}
+ footer a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0}a[href^=mailto]{display:inline-flex;align-items:center;min-height:44px}form input{min-height:46px}}
+@media(max-width:1000px) and (max-height:500px){.mn div{grid-template-columns:1fr 1fr;column-gap:32px}.nav .mn a:nth-child(2){border:0}}
+
+/* Téléphone à l’horizontale : le titre à gauche, la boucle à droite */
+@media(max-height:500px) and (min-width:560px) and (max-width:1000px){
+ .hero{display:grid;grid-template:auto 1fr/minmax(0,1fr) minmax(0,1fr);min-height:100svh}.nav{grid-column:1/-1}
+ .open{grid-area:2/1;grid-template-columns:minmax(0,1fr);padding:0 0 24px var(--g);gap:14px;align-content:center}.open p{margin-bottom:14px}
+ .eight{grid-area:2/2;align-self:start;width:78%;height:min(48svh,190px);min-height:0;max-height:none;margin:8px 20% 0 2%}
+ h1{font-size:clamp(30px,4.6vw,42px)}
+}
+@media(min-width:560px) and (max-width:800px) and (min-height:501px){.open{padding-right:170px}h1{font-size:56px}}
+@media(max-height:500px) and (min-width:560px) and (max-width:1000px){.open p{max-width:25ch}.eight{width:72%;margin-left:8%}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero">
+ <header class="nav z"><img src="https://mafqoodat.ma/images/logo.png" alt="Mafqoodat"><a class="o" href="#groupe">Le groupe</a><a class="o" href="#offres">Offres</a><a class="o" href="#secteurs">Secteurs</a><a class="o" href="#solution">Solution</a><a class="o" href="#" lang="en">EN</a><a class="o" href="#" lang="ar">العربية</a><a href="#contact">Nous contacter</a><details class="mn"><summary>Menu</summary><div><a href="#groupe">Le groupe</a><a href="#offres">Offres</a><a href="#secteurs">Secteurs</a><a href="#solution">Solution</a><a href="#contact">Nous contacter</a><a href="#" lang="en">English</a><a href="#" lang="ar">العربية</a></div></details></header>
+ <div class="eight"></div>
+ <div class="open z"><h1>De l’objet trouvé à l’objet rendu, sans rupture.</h1><div><p>Mafqoodat aide les professionnels à gérer les objets trouvés et à les rendre à leurs propriétaires.</p><a class="btn" href="#contact">Nous contacter</a></div></div>
+</section>
+
+<section class="intro z" id="groupe"><h2>Mafqoodat au Maroc, aux Émirats et au Qatar</h2><p>Une plateforme pour les objets perdus et trouvés, ouverte aux particuliers et aux entreprises.</p></section>
+
+<section id="offres">
+ <div class="lane"></div>
+ <div class="duo z"><div><h2>Mafqoodat Business</h2><p>Pour les entreprises et les organismes qui reçoivent du public.</p><ul class="pts"><li>Une gestion centralisée des objets trouvés</li><li>Des coûts logistiques réduits</li><li>Une meilleure expérience pour vos clients</li></ul><a class="btn" href="#contact">Nous contacter</a></div><div><h2>Plateforme publique</h2><p>Pour tous ceux qui ont perdu ou trouvé un objet.</p><ul class="pts"><li>Une déclaration en quelques minutes</li><li>En français, en anglais et en arabe</li><li>Un rapprochement par intelligence artificielle</li></ul><a class="tl" href="https://mafqoodat.ma">Voir mafqoodat.ma</a></div></div>
+</section>
+
+<section class="sites" id="secteurs">
+ <h2 class="z">Secteurs</h2>
+ <div class="strip z">
+ <article><img loading="lazy" src="https://images.unsplash.com/photo-1655919640606-28088c64edb0?w=1200&q=75&auto=format&fit=crop" alt="Grand hall d’aéroport lumineux"><h3>Aéroports</h3><p>Objets laissés aux contrôles ou en salle d’embarquement.</p></article>
+ <article><img loading="lazy" src="https://images.unsplash.com/photo-1798438008851-ee90e79cfb1d?w=1200&q=75&auto=format&fit=crop" alt="Réception d’un hôtel"><h3>Hôtels</h3><p>Objets oubliés dans les chambres.</p></article>
+ <article><img loading="lazy" src="https://images.unsplash.com/photo-1684934899514-772e03714de5?w=1200&q=75&auto=format&fit=crop" alt="Quais d’une grande gare sous une verrière"><h3>Gares</h3><p>Objets oubliés à bord ou sur les quais.</p></article>
+ <article><img loading="lazy" src="https://images.unsplash.com/photo-1533481405265-e9ce0c044abb?w=1200&q=75&auto=format&fit=crop" alt="Intérieur d’un centre commercial"><h3>Centres commerciaux</h3><p>Objets trouvés en boutique ou au parking.</p></article></div>
+</section>
+
+<section class="how" id="solution">
+ <div class="lane"></div>
+ <div class="in z"><h2>Comment ça marche</h2><ol><li><h3>Enregistrer</h3><p>Vos équipes prennent l’objet en photo et notent le lieu.</p></li><li><h3>Rapprocher</h3><p>L’intelligence artificielle le compare aux déclarations de perte.</p></li><li><h3>Restituer</h3><p>L’identité du propriétaire est vérifiée avant la remise.</p></li></ol></div>
+</section>
+
+<section class="z" id="confiance"><h2>Sécurité et données</h2>
+ <dl><div><dt>Identité</dt><dd>Vérifiée deux fois avant l’échange des coordonnées.</dd></div><div><dt>Données personnelles</dt><dd>Traitées selon la loi 09-08 au Maroc.</dd></div><div><dt>Restitution</dt><dd>Validée par vos équipes.</dd></div></dl>
+ <!-- Emplacement réservé : à remplacer par de vraies références -->
+ <p class="slot">Emplacement réservé&nbsp;: logos clients, chiffre clé ou témoignage (à fournir)</p></section>
+
+<section class="group" id="pays">
+ <div class="trunk"></div>
+ <div class="lands z"><a href="https://mafqoodat.ma"><b>Maroc</b>mafqoodat.ma</a><a href="https://www.mafqoodat.ae"><b>Émirats</b>mafqoodat.ae</a><a href="https://www.mafqoodat.qa"><b>Qatar</b>mafqoodat.qa</a></div>
+</section>
+
+<section class="contact" id="contact">
+ <h2>Contactez-nous</h2>
+ <p class="ct z"><a href="mailto:contact@mafqoodat.ma">contact@mafqoodat.ma</a></p>
+ <form><label>Nom<input name="nom" autocomplete="name" required></label><label>Entreprise<input name="entreprise" autocomplete="organization" required></label><label>E-mail professionnel<input name="email" type="email" autocomplete="email" required></label><button class="btn">Nous contacter</button><output></output></form>
+ <footer><span>Mafqoodat, une solution de Global Technologies Group</span><span>Vous avez perdu un objet&nbsp;?</span><a href="https://mafqoodat.ma">Maroc</a><a href="https://www.mafqoodat.ae">Émirats</a><a href="https://www.mafqoodat.qa">Qatar</a></footer>
+</section>
+<svg id="rib" aria-hidden="true"></svg>
+</main>
+
+<script>
+{const m=document.querySelector('.mn');m.addEventListener('click',e=>{if(e.target.closest('a'))m.open=false});
+document.addEventListener('click',e=>{if(!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})}
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const img=$('.nav img'),f=()=>{const b=document.createElement('b');b.className='wm';b.textContent='Mafqoodat';img.replaceWith(b)};
+img.complete&&!img.naturalWidth?f():img.onerror=f;
+document.addEventListener('click',e=>{if(e.target.closest('a[href="#"]'))e.preventDefault()});
+$('form').onsubmit=e=>{e.preventDefault();$('output').textContent='Maquette : rien n’a été envoyé.'};
+
+const svg=$('#rib'),main=$('main'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NS='http://www.w3.org/2000/svg';
+let T=0,cur=0,low=[],line,extra=[],twigs=[],eyes=[],W=0,raf=0,last=0;
+
+/* Tracé à angles arrondis */
+const poly=(p,r)=>{let d='';for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],c=p[i+1];if(!c){d+=`L${b}`;break}
+ const l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]),q=Math.min(r,l1/2,l2/2);
+ const u=[(b[0]-a[0])/l1,(b[1]-a[1])/l1],v=[(c[0]-b[0])/l2,(c[1]-b[1])/l2];
+ d+=`L${b[0]-u[0]*q},${b[1]-u[1]*q}A${q},${q} 0 0 ${u[0]*v[1]-u[1]*v[0]>0?1:0} ${b[0]+v[0]*q},${b[1]+v[1]*q}`}return d};
+const add=(d,at={})=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',d);for(const k in at)p.style[k]=at[k];svg.append(p);return p};
+
+function build(){
+ const m=main.getBoundingClientRect(),R=s=>{const r=(typeof s==='string'?$(s):s).getBoundingClientRect();return{l:r.left-m.left,t:r.top-m.top,r:r.right-m.left,b:r.bottom-m.top,h:r.height,y:(r.top+r.bottom)/2-m.top}};
+ W=main.clientWidth;const H=main.offsetHeight;svg.setAttribute('width',W);svg.setAttribute('height',H);
+ const L=$$('.lane').map(R),w=L[0].h,g=parseFloat(getComputedStyle($('.nav')).paddingLeft),edge=Math.min(g,W*.034<8?8:W*.034),xl=Math.max(8,edge)+w/2,xr=W-xl,r=w*1.25;
+ svg.innerHTML='<defs><radialGradient id="sh" gradientUnits="userSpaceOnUse"><stop offset=".3" stop-color="#5c0000"/><stop offset="1" stop-color="#5c0000" stop-opacity="0"/></radialGradient></defs>';
+ /* la boucle */
+ const e=R('.eight'),cx=(e.l+e.r)/2,cy=e.y,o=(e.h-w)/2,k=o*1.21,tx=k-o*o/k,ty=o*Math.sqrt(1-o*o/k/k);
+ /* géométrie du logo : deux cercles reliés par leurs tangentes */
+ const lobe=s=>`L${cx+s*tx},${cy+ty}A${o},${o} 0 1 ${s>0?0:1} ${cx+s*tx},${cy-ty}L${cx},${cy}`;
+ const one=`M${cx},${cy}${lobe(1)}`,two=one+lobe(-1),dy=Math.min(L[0].y-r*2,R('.intro').t,cy+o+Math.max(o*1.5,(xr-cx-k)*.95));
+ /* puis le parcours */
+ const t=R('.trunk'),c=R('.contact'),land=$$('.lands a').map(R),col=land.map(q=>q.l+w/2);
+ const pts=[[xr,dy]];L.forEach((q,i)=>{const a=i%2?xl:xr,b=i%2?xr:xl;pts.push([a,q.y],[b,q.y])});pts.push([xr,t.y],[col[0],t.y],[col[0],c.t+2]);
+ const d=two+`L${cx+tx},${cy+ty}A${o},${o} 0 0 0 ${cx+k},${cy+o}C${cx+k+(xr-cx-k)*.62},${cy+o} ${xr},${cy+o+(dy-cy-o)*.35} ${xr},${dy}`+poly(pts,r);
+ line=add(d);T=line.getTotalLength();
+ const l1=add(one,{display:'none'}).getTotalLength(),l2=add(two,{display:'none'}).getTotalLength();
+ /* passage dessus-dessous au croisement */
+ const seg=(p,q)=>{let s='';for(let i=0;i<=24;i++){const o=line.getPointAtLength(p+(q-p)*i/24);s+=(i?'L':'M')+o.x+','+o.y}return s};
+ const sh=svg.querySelector('#sh');sh.setAttribute('cx',cx);sh.setAttribute('cy',cy);sh.setAttribute('r',w*1.7);
+ extra=[add(seg(l1-w*2,l1+w*2),{stroke:'url(#sh)'}),add(seg(l2-w*2,l2+w*2))];
+ /* les yeux du logo : même forme, mêmes proportions */
+ const q=(o-w/2)*.38;eyes=[-1,1].map(j=>{const x=cx+j*k,p=add('M.05,-1C-.05,-.12 .08,0 .97,-.03A1,1 0 1 1 .05,-1Z');p.setAttribute('class','eye');p.x=x;p.y=cy;p.q=q;p.style.transform=`translate(${x}px,${cy}px) scale(${q})`;extra.push(p);return p});
+ /* trois pays */
+ twigs=[1,2].map(i=>{const x0=Math.min(col[i]+r*1.2,xr-r);const p=add(`M${x0},${t.y}`+poly([[x0,t.y],[col[i],t.y],[col[i],c.t+2]],r));const n=p.getTotalLength();p.style.strokeDasharray=n;p.n=n;return p});
+ line.style.strokeDasharray=T;
+ low=[];for(let s=l2;s<=T;s+=24){low.push([s,line.getPointAtLength(s).y])}low.push([T,c.t]);
+ line.l2=l2;line.v=c.t-t.y;cur=Math.min(Math.max(cur,0),T);paint();tick();
+}
+function paint(){line.style.strokeDashoffset=T-cur;extra.forEach(p=>p.style.opacity=cur>line.l2+90?1:0);
+ const f=Math.max(0,Math.min(1,1-(T-cur)/line.v));twigs.forEach(p=>p.style.strokeDashoffset=p.n*(1-f))}
+/* le ruban avance avec la lecture */
+function goal(){const lim=scrollY+innerHeight*.86;let s=line.l2;for(const q of low){if(q[1]>lim)break;s=q[0]}return scrollY+innerHeight>main.offsetHeight-60?T:s}
+function tick(){cancelAnimationFrame(raf);const go=Math.max(goal(),cur);if(still){cur=T;return paint()}
+ if(go-cur<1){cur=go;last=performance.now();paint();return}const n=performance.now(),dt=Math.min(n-last,1000);last=n;cur=Math.min(go,cur+Math.max(dt*.5,(go-cur)*(1-Math.exp(-dt/210))));paint();raf=requestAnimationFrame(tick)}
+addEventListener('scroll',tick,{passive:true});
+/* un regard discret vers le curseur */
+if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches)addEventListener('pointermove',v=>{if(scrollY>innerHeight)return;const m=main.getBoundingClientRect();
+ for(const p of eyes){const dx=v.clientX-m.left-p.x,dy=v.clientY-m.top-p.y,l=Math.hypot(dx,dy)||1,k=Math.min(1,l/260)*p.q*.62;p.style.transform=`translate(${p.x+dx/l*k}px,${p.y+dy/l*k}px) scale(${p.q})`}},{passive:true});
+let to;new ResizeObserver(()=>{clearTimeout(to);to=setTimeout(build,60)}).observe(main);
+document.fonts.ready.then(build);document.fonts.addEventListener('loadingdone',build);addEventListener('load',build);
+}
+</script>
+</body>
+</html>
